@@ -158,7 +158,7 @@ const Login = () => {
                                 type="submit"
                                 className="w-full bg-accent hover:bg-accent/90 text-primary-dark font-bold py-4 rounded-lg text-lg transition-all duration-300 magic-shadow"
                             >
-                                {isLogin ? 'Acceder con Varita' : 'Registrarse en el Archivo'}
+                                {isLogin ? 'Agita Tú Varita Para Acceder' : 'Registrarse en el Archivo'}
                             </motion.button>
 
                             <div className="text-center pt-6 border-t border-primary">
@@ -181,7 +181,7 @@ const Login = () => {
                         transition={{ delay: 0.6 }}
                         className="mt-8 text-center text-gray-400 text-sm"
                     >
-                        <p>⚠️ Este sitio está protegido por el Fidelius Charm.</p>
+                        <p>Este sitio está protegido por el Fidelius Charm.</p>
                         <p className="mt-2">Al acceder, aceptas los términos del Estatuto Internacional de Secreto.</p>
                     </motion.div>
                 </div>
