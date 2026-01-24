@@ -1,34 +1,123 @@
-
-
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&display=swap');
 @import "tailwindcss";
 
+/* Paleta de colores Harry Potter */
 @theme {
-  --color-primary: #ff8901;
-  --color-secondary: #fb923c;
+  --font-magic: 'Cinzel', serif;
   
+  /* Colores principales de la paleta */
+  --color-primary-dark: #283959;     /* Azul oscuro profundo */
+  --color-primary: #3868a6;          /* Azul principal */
+  --color-accent: #66add9;           /* Azul claro/accent */
+  --color-secondary: #d9ab9a;        /* Beige/tono piel */
+  --color-accent-dark: #590202;      /* Rojo vino oscuro */
   
-  --container-center: true;
-  --container-padding: 2rem;
+  /* Colores para texto */
+  --color-text-light: #f8f9fa;
+  --color-text-dark: #1a1a2e;
+  
+  /* Gradientes */
+  --gradient-magic: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary), var(--color-accent));
+  --gradient-dark: linear-gradient(135deg, var(--color-primary-dark), #1a1a2e);
+  --gradient-fire: linear-gradient(135deg, var(--color-accent-dark), #8b0000);
 }
 
-@media (width >= 640px) {
-  /* sm */
-  @theme {
-    --container-padding: 2rem;
-  }
+/* Utilidades de colores */
+.bg-primary-dark { background-color: var(--color-primary-dark); }
+.bg-primary { background-color: var(--color-primary); }
+.bg-accent { background-color: var(--color-accent); }
+.bg-secondary { background-color: var(--color-secondary); }
+.bg-accent-dark { background-color: var(--color-accent-dark); }
+
+.text-primary-dark { color: var(--color-primary-dark); }
+.text-primary { color: var(--color-primary); }
+.text-accent { color: var(--color-accent); }
+.text-secondary { color: var(--color-secondary); }
+.text-accent-dark { color: var(--color-accent-dark); }
+
+.border-primary-dark { border-color: var(--color-primary-dark); }
+.border-primary { border-color: var(--color-primary); }
+.border-accent { border-color: var(--color-accent); }
+.border-secondary { border-color: var(--color-secondary); }
+.border-accent-dark { border-color: var(--color-accent-dark); }
+
+/* Efectos y animaciones mágicas */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
 }
 
-@media (width >= 1024px) {
-  /* lg */
-  @theme {
-    --container-padding: 4rem;
-  }
+@keyframes glow {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
 }
 
-@media (width >= 1280px) {
-  /* xl */
-  @theme {
-    --container-padding: 5rem;
-  }
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
 }
 
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-glow { animation: glow 2s ease-in-out infinite; }
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  background-size: 1000px 100%;
+  animation: shimmer 3s infinite;
+}
+
+/* Estilos personalizados */
+.font-magic {
+  font-family: var(--font-magic);
+  letter-spacing: 0.05em;
+}
+
+.glass-effect {
+  background: rgba(40, 57, 89, 0.7); /* primary-dark con opacidad */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(102, 173, 217, 0.2); /* accent */
+}
+
+.text-gradient-magic {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-gradient-magic {
+  background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary), var(--color-accent));
+}
+
+.bg-gradient-dark {
+  background: linear-gradient(135deg, var(--color-primary-dark), #1a1a2e);
+}
+
+/* Scroll personalizado */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-primary-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-primary), var(--color-accent));
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--color-accent), var(--color-secondary));
+}
+
+/* Utilidades */
+.hover-scale { transition: transform 0.3s ease; }
+.hover-scale:hover { transform: scale(1.05); }
+
+.magic-shadow {
+  box-shadow: 0 10px 30px rgba(56, 104, 166, 0.3);
+}
+
+.magic-shadow-dark {
+  box-shadow: 0 10px 30px rgba(40, 57, 89, 0.5);
+}
