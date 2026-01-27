@@ -341,6 +341,7 @@ const Characters = () => {
                         <div className="text-sm text-gray-500">
                             Actualizado con personajes de todas las sagas y libros
                         </div>
+                        
                     </div>
                 </motion.div>
             </div>
